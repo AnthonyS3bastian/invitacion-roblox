@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Invitación Sebas</title>
+
+<!-- Fuentes -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#f6f0e3;
+  --paper2:#efe4cf;
+  --ink:#1e1a14;
+}
+
+/* RESET */
+*{box-sizing:border-box}
+html,body{height:100%}
+
+/* ===== FONDO ===== */
+body{
+  margin:0;
+  font-family:"Nunito",system-ui;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,80,180,.15), transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(80,200,255,.15), transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(255,220,100,.12), transparent 45%),
+    #0b0d18;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+
+/* ===== CONFETI ===== */
+.confetti{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:500;
+}
+.confetti span{
+  position:absolute;
+  width:8px;
+  height:14px;
+  opacity:.9;
+  animation:fall 2.8s ease-out forwards;
+}
+@keyframes fall{
+  0%{transform:translateY(-20vh) rotate(0deg);opacity:1}
+  100%{transform:translateY(120vh) rotate(360deg);opacity:0}
+}
+
+/* ===== SOBRE ===== */
+.stage{
+  position:relative;
+  width:92vw;
+  max-width:580px;
+  height:360px;
+}
+.envelope{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,#e7d7b8,#dfcfae);
+  border-radius:18px;
+  box-shadow:0 25px 40px rgba(0,0,0,.45);
+}
+.toTag{
+  position:absolute;
+  bottom:16px;
+  left:18px;
+  font-weight:900;
+  background:rgba(255,255,255,.25);
+  padding:8px 12px;
+  border-radius:12px;
+  color:#2a241c;
+  z-index:30;
+}
+.seal{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:108px;
+  height:108px;
+  border-radius:50%;
+  background:linear-gradient(180deg,#ff3c6f,#b61515);
+  box-shadow:0 15px 30px rgba(0,0,0,.5);
+  cursor:pointer;
+  z-index:40;
+}
+.seal .logo{
+  position:absolute;
+  inset:16px;
+  background:url("roblox.png") center/contain no-repeat;
+}
+
+/* ===== CARTA ===== */
+.letter{
+  position:fixed;
+  left:50%;
+  top:50%;
+  width:min(520px,92vw);
+  height:min(620px,78vh);
+  border-radius:16px;
+  transform:translate(-50%,40%);
+  opacity:0;
+  z-index:200;
+  box-shadow:0 30px 60px rgba(0,0,0,.55);
+  overflow:hidden;
+
+  background:
+    /* glow ambiental sutil */
+    radial-gradient(circle at 20% 15%, rgba(255,80,180,.12), transparent 45%),
+    radial-gradient(circle at 80% 30%, rgba(80,200,255,.12), transparent 45%),
+
+    /* textura tipo grano */
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,.03) 0px,
+      rgba(255,255,255,.03) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+
+    /* base negro elegante */
+    linear-gradient(
+      180deg,
+      #0f1118,
+      #0a0c12
+    );
+}
+.letter.open{
+  animation:letterSlide 1.25s cubic-bezier(.22,.8,.18,1) forwards;
+}
+@keyframes letterSlide{
+  0%{opacity:0;transform:translate(-50%,55%)}
+  60%{opacity:1;transform:translate(-50%,-54%)}
+  100%{opacity:1;transform:translate(-50%,-50%)}
+}
+.letterScroll{
+  height:100%;
+  padding:24px 22px;
+  overflow-y:auto;
+  color:var(--ink);
+}
+
+/* ===== TEXTO NEÓN ===== */
+.fade{
+  opacity:0;
+  transform:translateY(8px);
+  animation:fadeIn .9s ease forwards;
+}
+.fade.d1{animation-delay:.25s}
+.fade.d2{animation-delay:.45s}
+.fade.d3{animation-delay:.65s}
+.fade.d4{animation-delay:.85s}
+@keyframes fadeIn{
+  to{opacity:1;transform:none}
+}
+
+.neon-pink{
+  color:#ff4fd8;
+  text-shadow:
+    0 0 6px rgba(255,79,216,.8),
+    0 0 16px rgba(255,79,216,.55),
+    0 0 30px rgba(255,79,216,.35);
+}
+.neon-blue{
+  color:#4fdcff;
+  text-shadow:
+    0 0 6px rgba(79,220,255,.75),
+    0 0 16px rgba(79,220,255,.5),
+    0 0 30px rgba(79,220,255,.35);
+}
+.neon-soft{
+  color:#fff7ea;
+  text-shadow:
+    0 0 4px rgba(255,247,234,.45),
+    0 0 10px rgba(255,247,234,.25);
+}
+
+.headline{
+  font-family:"Baloo 2";
+  font-size:24px;
+  font-weight:800;
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+.sub{
+  font-weight:800;
+  margin-bottom:14px;
+}
+.card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:14px;
+  padding:14px;
+  margin:12px 0;
+  font-weight:800;
+}
+.card b{display:block;margin-bottom:6px}
+.btn{
+  display:inline-block;
+  margin-top:10px;
+  padding:12px 16px;
+  border-radius:14px;
+
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.18);
+
+  color:#fff7ea;
+  font-weight:900;
+  text-decoration:none;
+
+  text-shadow:
+    0 0 4px rgba(255,247,234,.6),
+    0 0 10px rgba(255,247,234,.35);
+
+  transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.btn:hover{
+  background: rgba(255,255,255,.14);
+  box-shadow:
+    0 0 12px rgba(255,255,255,.35),
+    0 0 22px rgba(80,200,255,.25);
+  transform: translateY(-1px);
+}
+.btn:active{ transform: translateY(0); }
+
+.footer{
+  margin-top:18px;
+  font-weight:900;
+}
+
+/* ===== BOTÓN MUTE (iconito abajo) ===== */
+.muteBtn{
+  position:absolute;
+  left:50%;
+  bottom:14px;
+  transform:translateX(-50%);
+  z-index:300;
+
+  width:48px;
+  height:48px;
+  border-radius:999px;
+
+  display:grid;
+  place-items:center;
+
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.18);
+  cursor:pointer;
+  user-select:none;
+
+  color:#fff7ea;
+  font-size:20px;
+
+  box-shadow:
+    0 0 10px rgba(255,255,255,.10);
+  transition: transform .12s ease, background .12s ease, box-shadow .12s ease;
+}
+.muteBtn:hover{
+  background: rgba(255,255,255,.14);
+  box-shadow:
+    0 0 14px rgba(255,255,255,.18),
+    0 0 20px rgba(80,200,255,.18);
+  transform:translateX(-50%) translateY(-1px);
+}
+.muteBtn:active{
+  transform:translateX(-50%) translateY(0px) scale(.99);
+}
+
+/* RESPONSIVE */
+@media(max-width:560px){
+  .letter{height:70vh}
+  .headline{font-size:20px}
+}
+@keyframes discoPink {
+  0%, 45% {
+    opacity: 1;
+    text-shadow:
+      0 0 6px rgba(255,79,216,.9),
+      0 0 16px rgba(255,79,216,.7),
+      0 0 32px rgba(255,79,216,.45);
+  }
+  50%, 100% {
+    opacity: .35;
+    text-shadow:
+      0 0 4px rgba(255,79,216,.25);
+  }
+}
+
+/* Azul */
+@keyframes discoBlue {
+  0%, 45% {
+    opacity: .35;
+    text-shadow:
+      0 0 4px rgba(79,220,255,.25);
+  }
+  50%, 100% {
+    opacity: 1;
+    text-shadow:
+      0 0 6px rgba(79,220,255,.9),
+      0 0 16px rgba(79,220,255,.7),
+      0 0 32px rgba(79,220,255,.45);
+  }
+}
+
+/* Aplicación */
+.neon-pink{
+  animation:
+    discoPink 1.5s ease-in-out infinite;
+}
+
+.neon-blue{
+  animation:
+    discoBlue 1.5s ease-in-out infinite;
+}
+
+/* Respeta accesibilidad */
+@media (prefers-reduced-motion: reduce){
+  .neon-pink,
+  .neon-blue{
+    animation: none;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="confetti" id="confetti"></div>
+
+<div class="stage">
+  <div class="envelope">
+    <div class="toTag">Para: <span id="toName">Invitado</span></div>
+    <div class="seal" id="seal">
+      <div class="logo"></div>
+    </div>
+  </div>
+</div>
+
+<div class="letter" id="letter">
+  <!-- Botón mute dentro de la carta -->
+  <button class="muteBtn" id="muteBtn" aria-label="Silenciar música" title="Silenciar / Activar música">🔊</button>
+
+  <div class="letterScroll">
+    <div class="headline fade d1 neon-pink">
+      🎉 ESTÁS INVITADO AL CUMPLE DE SEBAS POR SUS 20 AÑITOS
+    </div>
+
+    <div class="sub fade d2 neon-blue">
+      Vamos a comer, tomar, bailar y divertirnos 😄
+    </div>
+
+    <div class="card fade d3 neon-soft">
+      <b>📅 Fecha</b>
+      Sábado 3 de enero del 2026
+    </div>
+
+    <div class="card fade d3 neon-soft">
+      <b>🕗 Hora</b>
+      8:00 pm
+    </div>
+
+    <div class="card fade d4 neon-soft">
+      <b>📍 Lugar</b>
+      Avenida Manco Capac 224, Talavera<br>
+      <a class="btn" id="mapsBtn" target="_blank">🗺️ Ver en Google Maps</a>
+    </div>
+
+    <div class="card fade d4 neon-soft">
+      <b>👕 Dress code</b>
+      Nada
+    </div>
+
+    <div class="footer fade d4 neon-soft">
+      No faltes 👀🔥<br>
+    Confirma Asistencia al interno 🗣🗣<br>
+      Para guardarte plato de comida<br>
+      Y ponerte en la whitelist xd
+    </div>
+  </div>
+</div>
+
+<!-- Música (IMPORTANTE: archivo musica.mp3 al lado del index.html) -->
+<audio id="bgm" src="musica.mp3" preload="auto" loop></audio>
+
+<script>
+/* Nombre por URL */
+const params = new URLSearchParams(location.search);
+document.getElementById("toName").textContent = params.get("n") || "Invitado";
+
+/* Google Maps */
+document.getElementById("mapsBtn").href =
+  "https://www.google.com/maps/search/?api=1&query=" +
+  encodeURIComponent("Ave Manco Capac 224 Talavera");
+
+/* Confeti */
+function launchConfetti(){
+  const c = document.getElementById("confetti");
+  for(let i=0;i<50;i++){
+    const s = document.createElement("span");
+    s.style.left = Math.random()*100 + "%";
+    s.style.animationDelay = Math.random()*.3 + "s";
+    s.style.background = `hsl(${Math.random()*360},90%,65%)`;
+    c.appendChild(s);
+    setTimeout(()=>s.remove(),3000);
+  }
+}
+
+/* Música */
+const bgm = document.getElementById("bgm");
+bgm.volume = 0.55;
+
+// Cargar estado mute guardado
+const savedMuted = localStorage.getItem("bgmMuted");
+if(savedMuted === "true") bgm.muted = true;
+
+const muteBtn = document.getElementById("muteBtn");
+function refreshMuteIcon(){
+  muteBtn.textContent = bgm.muted ? "🔇" : "🔊";
+  muteBtn.setAttribute("aria-label", bgm.muted ? "Activar música" : "Silenciar música");
+}
+refreshMuteIcon();
+
+// Mutear sin pausar
+muteBtn.addEventListener("click", (e)=>{
+  e.stopPropagation(); // para que no interfiera con clicks
+  bgm.muted = !bgm.muted;
+  localStorage.setItem("bgmMuted", String(bgm.muted));
+  refreshMuteIcon();
+});
+
+/* Abrir carta + iniciar música */
+let opened = false;
+document.getElementById("seal").onclick = async ()=>{
+  if(opened) return;
+  opened = true;
+
+  launchConfetti();
+  document.getElementById("letter").classList.add("open");
+
+  // Iniciar música (permitido porque viene de click)
+  try{
+    await bgm.play();
+  }catch(err){
+    // Si el navegador bloquea por alguna razón, no rompe nada.
+    // El usuario puede tocar el botón 🔊/🔇 y vuelve a intentar.
+  }
+};
+</script>
+
+</body>
+</html>
